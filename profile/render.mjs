@@ -258,24 +258,21 @@ function renderStack(theme) {
   const height = 282;
   const label = heading(theme, "toolbox", "Eight square tiles per row.");
   const tileWidth = 140;
-  const tileHeight = 72;
+  const tileHeight = 84;
   const gapX = 8;
-  const gapY = 13;
+  const gapY = 12;
   const startX = (width - (8 * tileWidth + 7 * gapX)) / 2;
-  const startY = 89;
+  const startY = 86;
   const tiles = config.stack.map((name, index) => {
     const column = index % 8;
     const row = Math.floor(index / 8);
     const x = startX + column * (tileWidth + gapX);
     const y = startY + row * (tileHeight + gapY);
     const iconColor = getIconColor(name, theme.accent);
-    const label = name === "GitHub Actions"
-      ? `${text(x + 48, y + 35, "GitHub", { size: 13, fill: theme.text, weight: 600 })}${text(x + 48, y + 52, "Actions", { size: 13, fill: theme.text, weight: 600 })}`
-      : text(x + 42, y + 43, name, { size: 14, fill: theme.text, weight: 600 });
     return `<g class="pop" style="animation-delay:${(index * 0.18).toFixed(2)}s">
       <rect x="${x}" y="${y}" width="${tileWidth}" height="${tileHeight}" rx="5" fill="${theme.background}" stroke="${theme.border}"/>
-      ${iconMarkup(name, x + 10, y + 22, 26, iconColor)}
-      ${label}
+      ${iconMarkup(name, x + (tileWidth - 36) / 2, y + 7, 36, iconColor)}
+      ${text(x + tileWidth / 2, y + 67, name, { size: 14, fill: theme.text, weight: 600, anchor: "middle" })}
     </g>`;
   }).join("");
   return finishSvg(cardStart(width, height, theme, "Technology stack") + label + tiles);
