@@ -1,0 +1,78 @@
+{
+  "username": "AnshJangra07",
+  "name": "Ansh Jangra",
+  "role": "AI Engineer | GenAI & Agentic AI Systems",
+  "location": "Rohtak, India",
+  "about": [
+    {
+      "message": "Building NEXUS AI, an enterprise-grade Agentic RAG platform",
+      "date": "today"
+    },
+    {
+      "message": "Learning LangGraph, Advanced RAG and AI Security",
+      "date": "this week"
+    },
+    {
+      "message": "Shipped ASII, an autonomous AI incident investigator",
+      "date": "last month"
+    },
+    {
+      "message": "Started my AI/ML journey",
+      "date": "2023"
+    }
+  ],
+  "stack": [
+    "Python",
+    "C++",
+    "PyTorch",
+    "Scikit-learn",
+    "FastAPI",
+    "LangChain",
+    "LangGraph",
+    "Hugging Face",
+    "RAGAS",
+    "DeepEval",
+    "LangSmith",
+    "MongoDB",
+    "Qdrant",
+    "Docker",
+    "AWS",
+    "GitHub Actions"
+  ],
+  "projects": [
+    {
+      "name": "NEXUS AI",
+      "url": "https://github.com/AnshJangra07/NexusAI",
+      "description": "An enterprise-grade Agentic RAG platform for grounded, tool-enabled AI workflows.",
+      "language": "Python",
+      "tags": ["Agentic RAG", "LangGraph", "Enterprise AI"]
+    },
+    {
+      "name": "ASII",
+      "url": "https://github.com/AnshJangra07/Autonomous-Software-Incident-Investigator",
+      "description": "An autonomous AI system that investigates software incidents and assists with code repair.",
+      "language": "Python",
+      "tags": ["Agentic AI", "Incident response", "Code repair"]
+    },
+    {
+      "name": "Lungs Disease Classification",
+      "url": "https://github.com/AnshJangra07/Lungs-Disease-Diagnosis-Project",
+      "description": "A deep learning system that classifies lung disease from chest X-ray images.",
+      "language": "Jupyter Notebook",
+      "tags": ["Deep learning", "Computer vision", "PyTorch"]
+    },
+    {
+      "name": "Spam Detection ML",
+      "url": "https://github.com/AnshJangra07/Spam-Detection-ML-Project",
+      "description": "A text-classification project that distinguishes spam from legitimate messages.",
+      "language": "Jupyter Notebook",
+      "tags": ["NLP", "TF-IDF", "Scikit-learn"]
+    }
+  ],
+  "links": {
+    "instagram": null,
+    "github": "https://github.com/AnshJangra07",
+    "linkedin": "https://www.linkedin.com/in/ansh-jangra-72999b165",
+    "email": "anshjangra1234@gmail.com"
+  }
+}
