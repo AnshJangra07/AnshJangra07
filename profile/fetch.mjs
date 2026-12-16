@@ -37,11 +37,11 @@ const profileQuery = `
     $login: String!,
     $from: DateTime!,
     $to: DateTime!,
-    $commitSearch: String!,
     $pullRequestSearch: String!,
     $issueSearch: String!
   ) {
     user(login: $login) {
+      id
       login
       name
       avatarUrl
@@ -63,17 +63,6 @@ const profileQuery = `
       }
       repositories(ownerAffiliations: OWNER, privacy: PUBLIC, first: 100, orderBy: { field: UPDATED_AT, direction: DESC }) {
         ${repositoryFields}
-      }
-    }
-    commits: search(query: $commitSearch, type: COMMIT, first: 10) {
-      nodes {
-        ... on Commit {
-          oid
-          messageHeadline
-          committedDate
-          url
-          repository { name }
-        }
       }
     }
     pullRequests: search(query: $pullRequestSearch, type: ISSUE, first: 10) {
@@ -113,6 +102,33 @@ const nextRepositoriesQuery = `
   }
 `;
 
+const recentCommitsQuery = `
+  query RecentCommits($login: String!, $authorId: ID!, $cursor: String) {
+    user(login: $login) {
+      repositories(ownerAffiliations: OWNER, privacy: PUBLIC, first: 100, after: $cursor, orderBy: { field: UPDATED_AT, direction: DESC }) {
+        pageInfo { hasNextPage endCursor }
+        nodes {
+          name
+          defaultBranchRef {
+            target {
+              ... on Commit {
+                history(first: 5, author: { id: $authorId }) {
+                  nodes {
+                    oid
+                    messageHeadline
+                    committedDate
+                    url
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
 async function graphql(query, variables) {
   const response = await fetch(endpoint, {
     method: "POST",
@@ -139,7 +155,6 @@ const data = await graphql(profileQuery, {
   login: config.username,
   from,
   to,
-  commitSearch: `author:${config.username} sort:committer-date-desc`,
   pullRequestSearch: `author:${config.username} type:pr sort:created-desc`,
   issueSearch: `author:${config.username} type:issue sort:created-desc`,
 });
@@ -160,6 +175,27 @@ while (pageInfo.hasNextPage) {
   repositories.push(...connection.nodes);
   pageInfo = connection.pageInfo;
 }
+
+const recentCommits = [];
+let commitCursor = null;
+let hasMoreCommitRepositories = true;
+while (hasMoreCommitRepositories) {
+  const commitsPage = await graphql(recentCommitsQuery, {
+    login: config.username,
+    authorId: user.id,
+    cursor: commitCursor,
+  });
+  const connection = commitsPage.user.repositories;
+  for (const repository of connection.nodes) {
+    const history = repository.defaultBranchRef?.target?.history?.nodes ?? [];
+    for (const commit of history) {
+      recentCommits.push({ ...commit, repository: { name: repository.name } });
+    }
+  }
+  hasMoreCommitRepositories = connection.pageInfo.hasNextPage;
+  commitCursor = connection.pageInfo.endCursor;
+}
+recentCommits.sort((a, b) => Date.parse(b.committedDate) - Date.parse(a.committedDate));
 
 const languageSizes = new Map();
 for (const repository of repositories) {
@@ -215,7 +251,7 @@ const output = {
     language: repository.primaryLanguage,
   })),
   recent: {
-    commits: data.commits.nodes,
+    commits: recentCommits.slice(0, 10),
     pullRequests: data.pullRequests.nodes,
     issues: data.issues.nodes,
   },
