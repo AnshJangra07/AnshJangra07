@@ -24,20 +24,20 @@ if (config.stack.length > 16 || config.projects.length !== 4) {
 
 const themes = {
   light: {
-    background: "#FBF3EC",
-    border: "#EAD3CC",
-    text: "#1E0B0C",
-    secondary: "#7A5E5A",
-    squares: ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
-    accent: "#E1141A",
+    background: "#F2F7FC",
+    border: "#D4E1F0",
+    text: "#0F1B2D",
+    secondary: "#596D83",
+    squares: ["#E1EAF4", "#C6DAF0", "#8BB8EA", "#3278D4", "#174A9A"],
+    accent: "#2563EB",
   },
   dark: {
-    background: "#140A0B",
-    border: "#2E1A1C",
-    text: "#FBF3EC",
-    secondary: "#A98F8B",
-    squares: ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
-    accent: "#FF5A5E",
+    background: "#0B1220",
+    border: "#1E2B3E",
+    text: "#EAF2FC",
+    secondary: "#8DA2BC",
+    squares: ["#14243A", "#1D3A5C", "#245B95", "#347FE0", "#69A8FF"],
+    accent: "#60A5FA",
   },
 };
 
@@ -596,11 +596,11 @@ function renderPreview(linkCards) {
   <title>${escapeXml(config.name)} profile cards preview</title>
   <style>
     * { box-sizing:border-box; }
-    body { margin:0; padding:24px; background:#ece7e2; color:#1e0b0c; font:14px/1.5 system-ui,sans-serif; }
+    body { margin:0; padding:24px; background:#E9EFF6; color:#122033; font:14px/1.5 system-ui,sans-serif; }
     main { max-width:1280px; margin:0 auto; }
     section { padding:24px; margin:0 0 36px; border-radius:12px; }
     section.light { background:#fff; }
-    section.dark { background:#080808; color:#fff; }
+    section.dark { background:#050B14; color:#fff; }
     h1 { margin:0 0 18px; font-size:20px; }
     figure { margin:0 0 14px; min-width:0; }
     img { display:block; width:100%; height:auto; }
