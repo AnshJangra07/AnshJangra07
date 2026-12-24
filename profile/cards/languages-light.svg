@@ -20,7 +20,7 @@
       <text x="355" y="119" fill="#0F1B2D" font-size="15" font-weight="600">Jupyter Notebook</text>
       <text x="585" y="119" fill="#596D83" font-size="13" font-weight="400" text-anchor="end">54.7%</text><rect class="pop" x="330" y="148" width="14" height="14" rx="2" fill="#dea584" style="animation-delay:0.640s"/>
       <text x="355" y="161" fill="#0F1B2D" font-size="15" font-weight="600">Rust</text>
-      <text x="585" y="161" fill="#596D83" font-size="13" font-weight="400" text-anchor="end">24.7%</text><rect class="pop" x="330" y="190" width="14" height="14" rx="2" fill="#e34c26" style="animation-delay:1.280s"/>
+      <text x="585" y="161" fill="#596D83" font-size="13" font-weight="400" text-anchor="end">24.8%</text><rect class="pop" x="330" y="190" width="14" height="14" rx="2" fill="#e34c26" style="animation-delay:1.280s"/>
       <text x="355" y="203" fill="#0F1B2D" font-size="15" font-weight="600">HTML</text>
       <text x="585" y="203" fill="#596D83" font-size="13" font-weight="400" text-anchor="end">13.2%</text><rect class="pop" x="330" y="232" width="14" height="14" rx="2" fill="#f1e05a" style="animation-delay:1.920s"/>
       <text x="355" y="245" fill="#0F1B2D" font-size="15" font-weight="600">JavaScript</text>
